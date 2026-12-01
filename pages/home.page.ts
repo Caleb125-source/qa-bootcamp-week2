@@ -8,6 +8,7 @@ export class HomePage {
   readonly searchButton: Locator;
   readonly searchCaption: Locator;
   readonly productNames: Locator;
+  readonly searchResultsMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -16,6 +17,7 @@ export class HomePage {
     this.searchButton = page.locator('[data-test="search-submit"]');
     this.searchCaption = page.locator('[data-test="search-caption"]');
     this.productNames = page.locator('[data-test="product-name"]');
+    this.searchResultsMessage = page.getByText('0 products found', { exact: false });
   }
 
   async goto() {

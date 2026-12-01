@@ -1,0 +1,133 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - text: View the
+    - link "Documentation" [ref=e4] [cursor=pointer]:
+      - /url: https://testsmith-io.github.io/practice-software-testing/#/
+    - text: for this application.
+  - generic [ref=e5]:
+    - generic [ref=e7]:
+      - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+      - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+    - navigation [ref=e10]:
+      - generic [ref=e11]:
+        - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+          - /url: /
+        - menubar "Main menu" [ref=e15]:
+          - menuitem [ref=e16]:
+            - link "Home" [ref=e17] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e18]:
+            - button "Categories" [ref=e19] [cursor=pointer]
+          - menuitem [ref=e20]:
+            - link "Contakt" [ref=e21] [cursor=pointer]:
+              - /url: "#/contact"
+          - menuitem [ref=e22]:
+            - link "Sign in" [ref=e23] [cursor=pointer]:
+              - /url: "#/auth/login"
+  - generic [ref=e405]:
+    - generic [ref=e406]:
+      - figure "Photo by Andrew George on Unsplash." [ref=e408]:
+        - generic [ref=e409]:
+          - img "A generic square placeholder image with rounded corners in a figure." [ref=e410]
+          - generic [ref=e411]: ECO
+        - generic [ref=e412]:
+          - text: Photo by
+          - link "Andrew George" [ref=e413] [cursor=pointer]:
+            - /url: https://unsplash.com/@andrewjoegeorge
+          - text: "on"
+          - link "Unsplash" [ref=e414] [cursor=pointer]:
+            - /url: https://unsplash.com/photos/YU2mCvXR0wA
+          - text: .
+      - generic [ref=e415]:
+        - heading "Claw Hammer" [level=1] [ref=e416]
+        - paragraph [ref=e417]:
+          - generic "category" [ref=e418]: Hammer
+          - generic "brand" [ref=e419]: Brand name 1
+          - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e420]:
+            - text: "CO₂:"
+            - generic [ref=e421]: A
+            - generic [ref=e422]: B
+            - generic [ref=e423]: C
+            - generic [ref=e424]: D
+            - generic [ref=e425]: E
+        - generic [ref=e426]: $11.48
+        - paragraph [ref=e427]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+        - generic [ref=e428]:
+          - button "" [ref=e429] [cursor=pointer]
+          - spinbutton [ref=e431]: "1"
+          - button "+" [ref=e432] [cursor=pointer]
+        - generic [ref=e434]:
+          - button " Add to cart" [ref=e435] [cursor=pointer]:
+            - generic [ref=e436]: 
+            - text: Add to cart
+          - button " Add to favourites" [ref=e437] [cursor=pointer]:
+            - generic [ref=e438]: 
+            - text: Add to favourites
+    - separator [ref=e439]
+    - generic [ref=e440]:
+      - heading "Reltded products" [level=1] [ref=e441]
+      - generic [ref=e443]:
+        - link [ref=e444] [cursor=pointer]:
+          - /url: "#/product/6"
+          - generic [ref=e447]:
+            - heading "Claw Hammer with Shock Reduction Grip" [level=5] [ref=e448]
+            - link "More information" [ref=e449]:
+              - /url: "#"
+        - link [ref=e450] [cursor=pointer]:
+          - /url: "#/product/7"
+          - generic [ref=e453]:
+            - heading "Hammer" [level=5] [ref=e454]
+            - link "More information" [ref=e455]:
+              - /url: "#"
+        - link [ref=e456] [cursor=pointer]:
+          - /url: "#/product/9"
+          - generic [ref=e459]:
+            - heading "Thor Hammer" [level=5] [ref=e460]
+            - link "More information" [ref=e461]:
+              - /url: "#"
+        - link [ref=e462] [cursor=pointer]:
+          - /url: "#/product/10"
+          - generic [ref=e465]:
+            - heading "Sledgehammer" [level=5] [ref=e466]
+            - link "More information" [ref=e467]:
+              - /url: "#"
+        - link [ref=e468] [cursor=pointer]:
+          - /url: "#/product/11"
+          - generic [ref=e471]:
+            - heading "Claw Hammer with Fiberglass Handle" [level=5] [ref=e472]
+            - link "More information" [ref=e473]:
+              - /url: "#"
+        - link [ref=e474] [cursor=pointer]:
+          - /url: "#/product/12"
+          - generic [ref=e477]:
+            - heading "Court Hammer" [level=5] [ref=e478]
+            - link "More information" [ref=e479]:
+              - /url: "#"
+  - contentinfo [ref=e288]:
+    - generic [ref=e290]:
+      - generic [ref=e291]: Learn & Explore
+      - generic [ref=e292]:
+        - link "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more" [ref=e294] [cursor=pointer]:
+          - /url: https://onlinecourses.testsmith.io
+          - generic [ref=e297]:
+            - generic [ref=e298]: Learn Test Automation
+            - text: Hands-on courses for Playwright, Robot Framework, APIs and more
+        - link "API Spector Open-source API testing, mocking and contract testing" [ref=e300] [cursor=pointer]:
+          - /url: https://api-spector.dev
+          - generic [ref=e303]:
+            - generic [ref=e304]: API Spector
+            - text: Open-source API testing, mocking and contract testing
+        - link "GitHub Source code, issues and contributions" [ref=e306] [cursor=pointer]:
+          - /url: https://github.com/testsmith-io/practice-software-testing
+          - generic [ref=e309]:
+            - generic [ref=e310]: GitHub
+            - text: Source code, issues and contributions
+    - paragraph [ref=e312]:
+      - text: This is a DEMO application, used for software testing training purpose. | Banner photo by
+      - link "Barn Images" [ref=e313] [cursor=pointer]:
+        - /url: https://unsplash.com/@barnimages
+      - text: "on"
+      - link "Unsplash" [ref=e314] [cursor=pointer]:
+        - /url: https://unsplash.com/photos/t5YUoHW6zRo
+      - text: .
+  - button "Open chat" [ref=e316] [cursor=pointer]
