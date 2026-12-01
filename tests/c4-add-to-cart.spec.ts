@@ -3,6 +3,10 @@ import { findProductByName, createCart, addToCart, deleteCart } from '../helpers
 
 const API_URL = process.env.API_URL;
 
+if (!API_URL) {
+    throw new Error("API_URL environment variable is not configured");
+}
+
 // the id of the cart the current test created, so afterEach can remove it.
 // beforeEach resets it, so one test never sees another test's cart
 let cartId: string | undefined;

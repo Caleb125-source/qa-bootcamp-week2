@@ -16,3 +16,19 @@ test('Searching by name shows only matching products', async ({ page }) => {
     return names.length > 0 && names.every(name => name.toLowerCase().includes('pliers'));
   }, { message: 'every product name should contain "pliers"' }).toBe(true);
 });
+
+test('Searching for a nonexistent product displays zero results', async ({ page }) => {
+  const homePage = new HomePage(page);
+  const searchTerm = 'zzznoproduct999';
+
+  await homePage.goto();
+  await homePage.searchFor(searchTerm);
+
+  await expect(homePage.searchCaption)
+    .toHaveText(`Searched for: ${searchTerm}`);
+
+  await expect(homePage.searchResultsMessage)
+    .toHaveText(`0 products found for '${searchTerm}'`);
+
+  await expect(homePage.productNames).toHaveCount(0);
+});
