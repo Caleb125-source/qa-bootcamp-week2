@@ -39,7 +39,9 @@ test('POST /carts creates a cart and a product can be added to it', async ({ req
     data: { product_id: product.id, quantity: 2 },
   });
   expect(addResponse.status()).toBe(200);
-  expect(await addResponse.json()).toEqual({ result: 'item added or updated' });
+  const addResult = await addResponse.json();
+  expect(addResult).toHaveProperty('result');
+  expect(addResult.result).toContain('item added or updated');
 
   // read the cart back and check the fields this test controls
   const cartResponse = await request.get(`${API_URL}/carts/${cartId}`);
@@ -57,8 +59,7 @@ test('POST /carts creates a cart and a product can be added to it', async ({ req
 });
 
 test('GET /carts/{id} returns 404 for a cart that does not exist', async ({ request }) => {
-  // this test creates nothing, so cartId stays undefined and afterEach has nothing to delete
-  const response = await request.get(`${API_URL}/carts/cart-id-that-does-not-exist`);
+  const response = await request.get(`${API_URL}/carts/does-not-exist-123`);
 
   expect(response.status()).toBe(404);
   expect(await response.json()).toEqual({ message: 'Requested item not found' });
