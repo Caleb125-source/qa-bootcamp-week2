@@ -158,6 +158,33 @@ The unfixed lines are kept as comments in the test file, above the fix. To run t
 
     npx playwright test tests/drill --repeat-each=20 --reporter=line
 
+## Week 3, Day 11: profile validator in Python
+
+`src/profile_validator.py` is a Python port of the Day 6 `src/profile-validator.ts`. `is_notified(user)` returns a user's `notifications` setting, and `False` when `settings` or `notifications` is missing, without raising an error.
+
+How each part carries over:
+
+| TypeScript | Python | What changes |
+|---|---|---|
+| `type` aliases with optional `?` fields | `TypedDict` classes with `NotRequired[...]` | Python doesn't check the types when it runs. They only describe the shape |
+| An array of object literals | A list of dicts | Keys are quoted strings, and booleans are `True` / `False` |
+| `user.settings?.notifications` | `(user.get("settings") or {}).get(...)` | `user["settings"]` raises a `KeyError` on a missing key. `.get()` returns `None` instead |
+| `?? false` | `.get("notifications", False)` | Python's `or` falls back on any falsy value, not just a missing one, so the default goes in `.get()` |
+| `console.log` with `${}` | `print` with an f-string | The output shows `True` / `False` |
+
+The four test users are the same as in the TypeScript version: notifications on, no `settings`, `settings` without `notifications`, and notifications explicitly off.
+
+You need Python 3.11 or newer (check with `python3 --version`). To run it:
+
+    python3 src/profile_validator.py
+
+Expected output:
+
+    User 1 (amina): notifications = True
+    User 2 (brian): notifications = False
+    User 3 (chebet): notifications = False
+    User 4 (daudi): notifications = False
+
 ## Run the tests
 
 You need Node.js 20 or newer (check with `node -v`).
