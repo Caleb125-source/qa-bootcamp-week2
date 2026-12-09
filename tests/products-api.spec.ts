@@ -4,7 +4,9 @@ import { test, expect } from '@playwright/test';
 // (a bare '/products' would go to the UI site's baseURL)
 const API_URL = process.env.API_URL;
 
-test('GET /products returns 200 and the first page of products', async ({ request }) => {
+type Product = { id: string; name: string; price: number };
+
+test('GET /products with no page returns the first page of products', async ({ request }) => {
   const response = await request.get(`${API_URL}/products`);
 
   // check the status first: if it fails, the report shows the status code
@@ -13,7 +15,32 @@ test('GET /products returns 200 and the first page of products', async ({ reques
 
   const body = await response.json();
 
-  // a request with no page parameter must return page 1.
-  // this is fixed by the request, unlike product names or totals, which change when the shop data changes
+  // current_page only echoes the page that was asked for (page=999 gives 999 and no products),
+  // so on its own it proves nothing about the products. The checks below look at the products themselves.
   expect(body.current_page).toBe(1);
+
+  // the page must hold products: an empty or missing list would mean the catalogue is broken.
+  // the list check comes first, so a missing "data" fails with a clear message
+  expect(Array.isArray(body.data), 'data should be a list of products').toBe(true);
+  expect(body.data.length, 'page 1 should not be empty').toBeGreaterThan(0);
+
+  // every product needs the fields the cart tests and Cucumber steps use.
+  // types, not values: names and prices change when the shop data is reseeded
+  for (const product of body.data) {
+    expect(product).toEqual(expect.objectContaining({
+      id: expect.any(String),
+      name: expect.any(String),
+      price: expect.any(Number),
+    }));
+  }
+
+  // "no page" must mean page 1: ask for page 1 explicitly and expect the same products in the same order
+  const page1Response = await request.get(`${API_URL}/products`, { params: { page: 1 } });
+  expect(page1Response.status()).toBe(200);
+  const page1 = await page1Response.json();
+
+  expect(
+    body.data.map((p: Product) => p.id),
+    'the default request should return the same products as ?page=1',
+  ).toEqual(page1.data.map((p: Product) => p.id));
 });
