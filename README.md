@@ -74,7 +74,9 @@ Every check uses `expect`, no test uses a fixed wait, and C4 deletes its cart af
 Supporting files:
 
 - `pages/home.page.ts`: the Day 8 `HomePage` page object, reused by C1.
-- `helpers/cart-api.ts`: small cart helpers used by C4 (find a product by name, create, add to and delete a cart). Each one checks its own status code.
+- `helpers/cart-api.ts`: small cart helpers used by C4 (find a product by name, create, add to and delete a cart). Each one checks its own status code. It also exports `API_URL`, and stops with a clear message if `.env` doesn't set it. `cleanUpCart` is the `afterEach` cleanup: if the test has already failed, a failed delete is logged instead of thrown, so the report still shows the original failure.
+
+C1's exact count of 4 depends on the Toolshop seed data on purpose. If a fifth pliers product is ever added, C1 fails and the count needs updating (see the comment in the test).
 
 C1 covers everything `search.spec.ts` (Day 7) and `search-by-name.spec.ts` (Day 8) check, and more. The two older tests stay as earlier deliverables, and can be removed once they're no longer needed.
 

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-
-// the API lives on a different host from the UI site, so it has its own setting in .env
-const API_URL = process.env.API_URL;
+// the API lives on a different host from the UI site, so it has its own setting in .env.
+// API_URL comes from the helper, which stops with a clear message if it isn't set
+import { API_URL, cleanUpCart } from '../helpers/cart-api';
 
 // the id of the cart the current test created, so afterEach can remove it.
 // tests in one file run one after another in the same worker, and beforeEach resets it,
@@ -13,12 +13,11 @@ test.beforeEach(() => {
 });
 
 // afterEach runs even when a check in the test fails,
-// so a failing test still cleans up the shared Toolshop site
-test.afterEach(async ({ request }) => {
-  if (!cartId) return;
-
-  const response = await request.delete(`${API_URL}/carts/${cartId}`);
-  expect(response.status(), `cart ${cartId} should be deleted`).toBe(204);
+// so a failing test still cleans up the shared Toolshop site.
+// cleanUpCart is given testInfo so it can tell whether the test already failed:
+// if it did, a cleanup error is logged and doesn't hide the original failure
+test.afterEach(async ({ request }, testInfo) => {
+  if (cartId) await cleanUpCart(request, cartId, testInfo);
 });
 
 test('POST /carts creates a cart and a product can be added to it', async ({ request }) => {

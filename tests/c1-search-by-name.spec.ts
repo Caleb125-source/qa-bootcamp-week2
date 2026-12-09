@@ -14,7 +14,13 @@ test('C1 Search by name', async ({ page }) => {
 
   await expect(homePage.searchCaption).toHaveText('Searched for: pliers');
 
-  // the "pliers" search returns 4 products, all on one page, so this checks every result, not a sample.
-  // an array of patterns checks the count and each name at once, and keeps retrying until the results load
-  await expect(homePage.productNames).toHaveText([/pliers/i, /pliers/i, /pliers/i, /pliers/i]);
+  // DELIBERATE SEED-DATA DEPENDENCY: the Toolshop seed data has exactly 4 pliers products.
+  // Checking the exact count catches a search that returns too few or too many results,
+  // which "every name contains pliers" alone would miss.
+  // If the shop's seed data changes (for example a fifth pliers product is added),
+  // this test will fail on purpose: check the new data, then update the count here.
+  // The 4 results fit on one page, so this checks every result, not a sample.
+  // An array of patterns checks the count and each name at once, and keeps retrying until the results load.
+  const expectedPliersCount = 4;
+  await expect(homePage.productNames).toHaveText(Array(expectedPliersCount).fill(/pliers/i));
 });

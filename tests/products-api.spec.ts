@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-
 // the API lives on a different host from the UI site, so it has its own setting in .env
-// (a bare '/products' would go to the UI site's baseURL)
-const API_URL = process.env.API_URL;
+// (a bare '/products' would go to the UI site's baseURL).
+// API_URL comes from the helper, which stops with a clear message if it isn't set
+import { API_URL } from '../helpers/cart-api';
 
 test('GET /products returns 200 and the first page of products', async ({ request }) => {
   const response = await request.get(`${API_URL}/products`);
