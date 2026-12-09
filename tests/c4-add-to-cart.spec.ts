@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { findProductByName, createCart, addToCart, deleteCart } from '../helpers/cart-api';
-
-const API_URL = process.env.API_URL;
+// API_URL comes from the helper, which stops with a clear message if it isn't set
+import { API_URL, findProductByName, createCart, addToCart, cleanUpCart } from '../helpers/cart-api';
 
 // the id of the cart the current test created, so afterEach can remove it.
 // beforeEach resets it, so one test never sees another test's cart
@@ -11,9 +10,11 @@ test.beforeEach(() => {
   cartId = undefined;
 });
 
-// afterEach runs even when a check fails, so a failing test still leaves nothing behind
-test.afterEach(async ({ request }) => {
-  if (cartId) await deleteCart(request, cartId);
+// afterEach runs even when a check fails, so a failing test still leaves nothing behind.
+// cleanUpCart is given testInfo so it can tell whether the test already failed:
+// if it did, a cleanup error is logged and doesn't hide the original failure
+test.afterEach(async ({ request }, testInfo) => {
+  if (cartId) await cleanUpCart(request, cartId, testInfo);
 });
 
 test('C4 Add to cart', async ({ request }) => {
