@@ -7,12 +7,12 @@ const DRILL_PAGE = pathToFileURL(path.join(__dirname, 'index.html')).href;
 
 // FIXED: the page shows "Saved" after a random delay of 0 to 1000 ms.
 // The unfixed version waited a fixed 500 ms and read the message once, so it failed
-// whenever the delay was longer (11 of 20 passed). It now waits for the message itself.
+// whenever the delay was longer (13 of 20 passed). It now waits for the message itself.
 test('Save shows the Saved message', async ({ page }) => {
   await page.goto(DRILL_PAGE);
   await page.getByRole('button', { name: 'Save' }).click();
 
-  // UNFIXED version, kept for comparison. Flaky: passed 11 of 20 runs.
+  // UNFIXED version, kept for comparison. Flaky: passed 13 of 20 runs.
   // // fixed wait: guesses how long the page needs, instead of waiting for the message
   // await page.waitForTimeout(500);
   //
