@@ -61,13 +61,15 @@ Supporting files:
 
 ## Day 10 (Friday): top two test cases, automated
 
-The two cases chosen as "automate now" from my Week 1 Toolshop test cases, plus C5, named by case ID:
+The two cases chosen as "automate now" from my Week 1 Toolshop test cases, plus C5, named by case ID.
+
+**C1 and C4 are the graded pair** for the Day 10 brief. C5 is a bonus beyond the brief: it lives in the same file as C4 because it tests the same cart API, but it isn't one of the two graded cases.
 
 | File | Type | What it checks |
 |---|---|---|
 | `tests/c1-search-by-name.spec.ts` | UI | **C1 Search by name:** searching for "pliers" shows exactly 4 results, all pliers, and removes the other products |
 | `tests/c4-add-to-cart.spec.ts` | API | **C4 Add to cart:** the cart holds exactly the product and quantity added |
-| `tests/c4-add-to-cart.spec.ts` | API | **C5 Unknown cart:** a cart id that doesn't exist returns 404 and `Requested item not found` |
+| `tests/c4-add-to-cart.spec.ts` | API | **C5 Unknown cart (bonus):** a cart id that doesn't exist returns 404 and `Requested item not found` |
 
 Every check uses `expect`, no test uses a fixed wait, and C4 deletes its cart afterwards, even if the test fails.
 
